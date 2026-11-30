@@ -8,12 +8,12 @@ import {
   formatPublishedAgo,
   formatViewCountShort,
 } from "../lib/video-utils";
-import type { VideoData } from "../lib/types";
+import type { VideoCardData } from "../lib/types";
 import useSavedVideo from "../lib/hooks/useSavedVideo";
 import { useRouter } from "next/navigation";
 
 // The VideoCard component receives a single video object as a prop.
-export default function VideoCard({ video }: { video: VideoData }) {
+export default function VideoCard({ video }: { video: VideoCardData }) {
   const { isSaved, saveVideo, removeVideo, isReady } = useSavedVideo(video.id);
   const router = useRouter();
 

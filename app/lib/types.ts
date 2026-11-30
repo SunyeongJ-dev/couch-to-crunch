@@ -21,3 +21,5 @@ export type VideoData = {
   thumbnail: string;
   tags: string[];
 };
+
+export type VideoCardData = Omit<VideoData, "description">;

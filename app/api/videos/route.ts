@@ -27,7 +27,6 @@ export async function GET(req: Request) {
       viewCount: true,
       publishedAt: true,
       durationSec: true,
-      description: true,
       thumbnail: true,
       tags: true,
     },
@@ -43,7 +42,6 @@ export async function GET(req: Request) {
     viewCount: v.viewCount,
     publishedAt: v.publishedAt.toISOString(),
     durationSec: v.durationSec,
-    description: v.description,
     thumbnail: v.thumbnail,
     tags: v.tags,
   }));

@@ -6,7 +6,7 @@ import VideoGrid from "@/app/ui/video-grid";
 import SideBar from "@/app/ui/sidebar";
 import { getDurationCategory } from "@/app/lib/video-utils";
 import type { FilterState } from "@/app/ui/filter";
-import type { VideoData } from "@/app/lib/types";
+import type { VideoCardData } from "@/app/lib/types";
 import VideoGridSkeleton from "@/app/ui/video-grid-skeleton";
 import { useSidebar } from "@/app/providers/sidebar-context";
 
@@ -23,7 +23,7 @@ export default function Home() {
   const { isCollapsed } = useSidebar();
 
   // Local state for videos and loading status
-  const [fetchedVideos, setFetchedVideos] = useState<VideoData[]>([]);
+  const [fetchedVideos, setFetchedVideos] = useState<VideoCardData[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Fetch videos from the database when the component mounts.
@@ -31,13 +31,13 @@ export default function Home() {
   useEffect(() => {
     fetch("/api/videos")
       .then((r) => r.json())
-      .then((data: VideoData[]) => setFetchedVideos(data))
+      .then((data: VideoCardData[]) => setFetchedVideos(data))
       .finally(() => setLoading(false));
   }, []);
 
   // We apply the filters to the list of videos.
   // This includes filtering by level, type, and duration, as well as sorting by either newest or most viewed.
-  const videos: VideoData[] = fetchedVideos;
+  const videos: VideoCardData[] = fetchedVideos;
   const levelTags = ["beginner", "intermediate", "advanced"];
   const filtered = videos.filter((v) => {
     // If the video has no level tag, we allow it to pass through all level filters.

@@ -3,13 +3,13 @@
 
 import { useState, useEffect } from "react";
 import VideoGrid from "../ui/video-grid";
-import type { VideoData } from "../lib/types";
+import type { VideoCardData } from "../lib/types";
 import useSavedVideo from "@/app/lib/hooks/useSavedVideo";
 import VideoGridSkeleton from "../ui/video-grid-skeleton";
 
 export default function SavedPage() {
   const { videoIds, isReady } = useSavedVideo("");
-  const [videos, setVideos] = useState<VideoData[]>([]);
+  const [videos, setVideos] = useState<VideoCardData[]>([]);
   const [loading, setLoading] = useState(false);
 
   // Whenever the list of saved video IDs changes, we need to fetch their details to display them.
@@ -24,7 +24,7 @@ export default function SavedPage() {
       setLoading(true);
       // Calls /api/videos GET route with ids query to fetch only videos with the specified IDs.
       const res = await fetch("/api/videos?ids=" + videoIds.join(","));
-      const data = (await res.json()) as VideoData[];
+      const data = (await res.json()) as VideoCardData[];
       setVideos(data);
       setLoading(false);
     }

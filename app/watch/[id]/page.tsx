@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps) {
   // Prisma functions make us don't have to write raw SQL queries.
   // findUnique is a Prisma method that retrieves a single record from the database based on a unique id.
   const video = await prisma.video.findUnique({
-    where: { id: id },
+    where: { id },
     select: { title: true, channel: true },
     // This equals to the SQL query: SELECT title, channel FROM video WHERE id = params.id LIMIT 1;
   });
@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function WatchPage({ params }: PageProps) {
   const { id } = await params;
   const video = await prisma.video.findUnique({
-    where: { id: id },
+    where: { id },
+    select: {
+      id: true, title: true, channel: true, description: true,
+      viewCount: true, publishedAt: true, durationSec: true, tags: true,
+    },
   });
 
   if (!video) notFound();
